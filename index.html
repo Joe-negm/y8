@@ -326,7 +326,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       </div>
     </section>
 
-    <!-- ==================== BOTTOM BAND: DUAL WHEELS + QUESTION (SIDE BY SIDE ON LAPTOP) ==================== -->
+    <!-- ==================== BOTTOM BAND: CLASS 1 | SHARED QUESTION (CENTRE) | CLASS 2 ==================== -->
     <div class="eis-bottom-band flex flex-col lg:flex-row gap-2 min-h-0">
 
       <!-- ========== CLASS 1 CARD ========== -->
@@ -420,6 +420,39 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
       </section>
 
+      <!-- ==================== SHARED QUESTION VIEWPORT ==================== -->
+      <section class="flex-1 bg-white rounded-2xl shadow-md border-2 border-indigo-300/60 flex flex-col min-h-[420px] lg:min-h-[300px] lg:min-w-0 overflow-hidden">
+
+        <div class="bg-slate-100 px-2.5 py-1.5 border-b border-slate-200 flex flex-col gap-1 shrink-0">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1B2452]">🖼️ Shared Question Viewport</span>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1B2452] shrink-0">Category:</span>
+              <select id="topicSelect" class="text-[11px] font-bold bg-white border border-slate-300 rounded-md px-1.5 py-0.5 text-slate-800 outline-none focus:border-[#1B2452]">
+                <option value="ALL">All PNG Questions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1">
+            <button onclick="selectPngQuestion(10)" class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition transform active:scale-95">
+              Easy • 10 <span id="tierCount-10" class="opacity-85">(0)</span>
+            </button>
+            <button onclick="selectPngQuestion(20)" class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition transform active:scale-95">
+              Medium • 20 <span id="tierCount-20" class="opacity-85">(0)</span>
+            </button>
+            <button onclick="selectPngQuestion(30)" class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-[#D9383A] hover:bg-[#b52729] text-white shadow-sm transition transform active:scale-95">
+              Hard • 30 <span id="tierCount-30" class="opacity-85">(0)</span>
+            </button>
+            <button id="randomBtn" onclick="pickRandomQuestion()" title="Draw a random question from the entire PNG bank (any tier)"
+              class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-black bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition transform active:scale-95">
+              🎲 Random <span id="tierCount-all" class="opacity-85">(0)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="questionArea" class="p-2 flex-1 flex flex-col min-h-0 overflow-y-auto"></div>
+      </section>
       <!-- ========== CLASS 2 CARD ========== -->
       <section id="arena-1" class="bg-white rounded-2xl shadow-md border-2 border-[#D9383A]/25 flex flex-col min-h-0 overflow-hidden basis-auto lg:basis-[26%] lg:min-w-[270px] lg:max-w-[400px] shrink-0">
         <div class="bg-gradient-to-r from-[#b8282a] to-[#D9383A] text-white px-2.5 py-1.5 flex items-center justify-between gap-1.5 shrink-0">
@@ -511,39 +544,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
       </section>
 
-      <!-- ==================== SHARED QUESTION VIEWPORT ==================== -->
-      <section class="flex-1 bg-white rounded-2xl shadow-md border-2 border-indigo-300/60 flex flex-col min-h-[420px] lg:min-h-[300px] lg:min-w-0 overflow-hidden">
-
-        <div class="bg-slate-100 px-2.5 py-1.5 border-b border-slate-200 flex flex-col gap-1 shrink-0">
-          <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1B2452]">🖼️ Shared Question Viewport</span>
-            <div class="flex items-center gap-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1B2452] shrink-0">Category:</span>
-              <select id="topicSelect" class="text-[11px] font-bold bg-white border border-slate-300 rounded-md px-1.5 py-0.5 text-slate-800 outline-none focus:border-[#1B2452]">
-                <option value="ALL">All PNG Questions</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1">
-            <button onclick="selectPngQuestion(10)" class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition transform active:scale-95">
-              Easy • 10 <span id="tierCount-10" class="opacity-85">(0)</span>
-            </button>
-            <button onclick="selectPngQuestion(20)" class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition transform active:scale-95">
-              Medium • 20 <span id="tierCount-20" class="opacity-85">(0)</span>
-            </button>
-            <button onclick="selectPngQuestion(30)" class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-[#D9383A] hover:bg-[#b52729] text-white shadow-sm transition transform active:scale-95">
-              Hard • 30 <span id="tierCount-30" class="opacity-85">(0)</span>
-            </button>
-            <button id="randomBtn" onclick="pickRandomQuestion()" title="Draw a random question from the entire PNG bank (any tier)"
-              class="py-1 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-black bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition transform active:scale-95">
-              🎲 Random <span id="tierCount-all" class="opacity-85">(0)</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="questionArea" class="p-2 flex-1 flex flex-col min-h-0 overflow-y-auto"></div>
-      </section>
     </div>
   </main>
 
@@ -2906,5 +2906,5 @@ Check your Browserslist config to be sure that your targets are set up correctly
       showToast(fullReset ? "Full match reset complete." : "Scores & timer reset — students restored.", "success");
     }
   </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6344ed62f4b4f74',t:'MTc5NjE1MTM0NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6344ed62f4b4f74',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
